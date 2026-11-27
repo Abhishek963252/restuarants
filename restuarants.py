@@ -1,4 +1,4 @@
-# restaurant_bill.py
+# restaurant_bill.py (Modified with 5% Discount)
 
 menu = {
     1: ("Masala Dosa", 80.00),
@@ -34,17 +34,22 @@ def generate_bill():
         return
 
     item_name, item_price = menu[choice]
-    total_cost = item_price * quantity
+    subtotal = item_price * quantity
+    discount = subtotal * 0.05
+    final_bill = subtotal - discount
 
     print("\n========================================")
     print("              CUSTOMER BILL             ")
     print("========================================")
-    print(f"Customer Name : {customer_name}")
-    print(f"Food Item     : {item_name}")
-    print(f"Unit Price    : ₹{item_price:.2f}")
-    print(f"Quantity      : {quantity}")
+    print(f"Customer Name   : {customer_name}")
+    print(f"Food Item       : {item_name}")
+    print(f"Unit Price      : ₹{item_price:.2f}")
+    print(f"Quantity        : {quantity}")
     print("----------------------------------------")
-    print(f"Final Bill    : ₹{total_cost:.2f}")
+    print(f"Subtotal        : ₹{subtotal:.2f}")
+    print(f"Discount (5%)   : -₹{discount:.2f}")
+    print("----------------------------------------")
+    print(f"Final Bill      : ₹{final_bill:.2f}")
     print("========================================")
 
 if __name__ == "__main__":
